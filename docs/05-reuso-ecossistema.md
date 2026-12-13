@@ -5,7 +5,7 @@ real → folder → página de HQ → carrossel/série**. O resto já existe. In
 
 ## ⚠️ Sobreposição crítica: `fontefilm`
 
-`~/projetos/fontefilm` — repo `inematds/fontefilm`.
+`~/projetos/fontefilm` — repo `linnoff88-dev/fontefilm`.
 **"Um diretor de cinema de IA que transforma texto em filme de quadrinhos — rodando na sua máquina."**
 
 É **quase a mesma visão do `inemaref`**, do lado do *filme*. Caminho dele:
@@ -32,37 +32,37 @@ texto + estilo → roteiro (3 atos) → bíblia (personagens/locações/paleta) 
 
 | Projeto | Repo | Papel para o inemaref |
 |---|---|---|
-| **fontefilm** | `inematds/fontefilm` | motor de **filme de quadrinhos** (decupagem, montagem) — ver acima. **V3** e base do motion comic. |
-| **videoprodutor** | `inematds/videoprodutor` | orquestrador link/assunto → vídeo profissional, 3 camadas, render. Alternativa/par do fontefilm para o filme. |
-| **pixflow** | `inematds/pixflow` | imagem estática → vídeo cinematográfico (parallax 2.5D, grain, LUT). **Câmera viajando pelos quadros.** |
-| **skill-video-plan-editor** | `inematds/skill-video-plan-editor` | assunto/link → plano de edição (roteiro, beats). Útil pro roteiro da HQ. |
+| **fontefilm** | `linnoff88-dev/fontefilm` | motor de **filme de quadrinhos** (decupagem, montagem) — ver acima. **V3** e base do motion comic. |
+| **videoprodutor** | `linnoff88-dev/videoprodutor` | orquestrador link/assunto → vídeo profissional, 3 camadas, render. Alternativa/par do fontefilm para o filme. |
+| **pixflow** | `linnoff88-dev/pixflow` | imagem estática → vídeo cinematográfico (parallax 2.5D, grain, LUT). **Câmera viajando pelos quadros.** |
+| **skill-video-plan-editor** | `linnoff88-dev/skill-video-plan-editor` | assunto/link → plano de edição (roteiro, beats). Útil pro roteiro da HQ. |
 
 ## Direção / prompt
 
 | Projeto | Repo | Papel |
 |---|---|---|
-| **mdd** | `inematds/mdd` | direção de cena com movimento/intenção/continuidade. **Quebrar história em quadros** (decupagem). |
-| **promptprof** | `inematds/promptprof` | pesquisa/refino de prompt (imagem/vídeo/arte). **Prompt fiel por quadro.** |
+| **mdd** | `linnoff88-dev/mdd` | direção de cena com movimento/intenção/continuidade. **Quebrar história em quadros** (decupagem). |
+| **promptprof** | `linnoff88-dev/promptprof` | pesquisa/refino de prompt (imagem/vídeo/arte). **Prompt fiel por quadro.** |
 
 ## Imagem
 
 | Projeto | Repo | Papel |
 |---|---|---|
-| **inemaimg** | `inematds/inemaimg` | servidor local multi-modelo (Qwen-Edit, **FLUX.2/flux2-klein**, ERNIE). **Padrão**, local, sem API. Arte textless por quadro. |
-| **NanoBanana** | `inematds/NanoBanana` | Nano Banana / Gemini — forte prendendo rosto a partir de 1 foto. Candidato p/ consistência (ver `docs/04`). |
+| **inemaimg** | `linnoff88-dev/inemaimg` | servidor local multi-modelo (Qwen-Edit, **FLUX.2/flux2-klein**, ERNIE). **Padrão**, local, sem API. Arte textless por quadro. |
+| **NanoBanana** | `linnoff88-dev/NanoBanana` | Nano Banana / Gemini — forte prendendo rosto a partir de 1 foto. Candidato p/ consistência (ver `docs/04`). |
 
 ## Voz
 
 | Projeto | Repo | Papel |
 |---|---|---|
-| **inemavox** | `inematds/inemavox` | suíte de voz com IA (voz clonada local). **Narração do motion comic** + timestamps. |
+| **inemavox** | `linnoff88-dev/inemavox` | suíte de voz com IA (voz clonada local). **Narração do motion comic** + timestamps. |
 
 ## Camada de balões / leitura
 
 | Projeto | Repo | Papel |
 |---|---|---|
-| **animabook** | `inematds/animabook` | leitor/editor de HQ animada, **balões arrastáveis**, narrador, publicar, likes/comentários. Camada de texto + leitura/publicação. |
-| **animabooksf** | `inematds/animabooksf` | versão infantil (sprites, cenários, diálogos HQ). Referência de editor. |
+| **animabook** | `linnoff88-dev/animabook` | leitor/editor de HQ animada, **balões arrastáveis**, narrador, publicar, likes/comentários. Camada de texto + leitura/publicação. |
+| **animabooksf** | `linnoff88-dev/animabooksf` | versão infantil (sprites, cenários, diálogos HQ). Referência de editor. |
 | **remotion-templates** | reactvideoeditor/remotion-templates | 81 componentes Remotion (texto cinético, charts, transições). Montagem da prancha + camadas. |
 
 ## Leitura do inventário

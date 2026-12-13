@@ -15,7 +15,7 @@ Adicionar um 3º formato de vídeo à fábrica — **Forma C = a versão "filme"
 - **Entrada = assets da Forma A, reusados:** painéis **textless** (`assets/pNNqN.png`) + **narrações** (`assets/pNNqN.wav`). Narração fluida (a locução por quadro que já existe). Sem regerar.
 - **Desenho → `parallax = 0`** (regra de ouro do diretor). O "filme" vem de **câmera dirigida + transições não-uniformes + look/grain/vinheta**, não do 2.5D.
 - **Roda DIRETO** (sem portão de decupagem), episódio a episódio.
-- **Mantém gancho de abertura (t=0) + CTA inema.club**, igual A/B (mesma identidade).
+- **Mantém gancho de abertura (t=0) + CTA arckhe**, igual A/B (mesma identidade).
 - **16:9.**
 - Forma C **não** é um `tipo` do lote determinístico do `build_serie` (A/B são Python puro). É um **fluxo dirigido** (Claude + diretor-animacao) por cima dos assets.
 
@@ -38,7 +38,7 @@ Forma C é um **fluxo por episódio**, com pouco código novo no inemaref (o gro
    - metadados: `titulo`, `abertura` (gancho), nome de saída.
    Função pura/testável: `coletar_forma_c(roteiro, assets_dir) -> {imagens:[...], wavs:[...], meta:{...}}`.
 3. **Direção + render do MIOLO:** o `diretor-animacao` recebe imagens + narrações, dirige (decupagem) e renderiza via pixflow o **filme dos painéis** (`miolo.mp4`), direto.
-4. **Cards (wrapper):** renderizar o **card de abertura narrando o gancho em t=0** (reusa `motioncomic.build_motion._title_clip(..., audio=abertura, voice=...)`) e o **CTA inema.club** (reusa `build_travel._cta_clip`). 16:9, mesmo encode dos outros clipes.
+4. **Cards (wrapper):** renderizar o **card de abertura narrando o gancho em t=0** (reusa `motioncomic.build_motion._title_clip(..., audio=abertura, voice=...)`) e o **CTA arckhe** (reusa `build_travel._cta_clip`). 16:9, mesmo encode dos outros clipes.
 5. **Concat:** `[intro] + [miolo dirigido] + [cta]` via `ffmpeg -f concat` → `<serie>-c-epNN-<titulo>.mp4` na pasta da série. (Cuidado: o `miolo` do pixflow precisa sair com o **mesmo encode** dos cards — libx264/yuv420p/30fps/aac/44100/2 — pra o concat `-c copy`; se divergir, re-encode o miolo uma vez no padrão.)
 6. **Verificar:** frames por cena + brilho nas fronteiras (anti-pisca; receita em `~/projetos/diretor-animacao/DICAS-CORRECOES.md`).
 
