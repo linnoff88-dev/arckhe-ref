@@ -961,7 +961,7 @@ In `README.md`, after the `skill/motioncomic/` bullet block (before the `skill/r
 Replace the first sentence of `## Estado` with:
 
 ```markdown
-**V1 + V2 construídas.** As skills `folder`, `quadrinho`, `motioncomic` (V1) e `serie` (V2 — criador de série) estão **construídas e testadas** (suíte verde). Filme (V3) permanece à frente. Página do projeto (landing + guia): [`index.html`](index.html).
+**V1 + V2 construídas.** As skills `folder`, `quadrinho`, `motioncomic` (V1) e `serie` (V2 — criador de série) estão **construídas e testadas** (suíte verde). Filme (V3) permanece à frente. Página do projeto (landing + guia): [`https://linnoff88-dev.github.io/arckhe-ref/`](https://linnoff88-dev.github.io/arckhe-ref/).
 ```
 
 - [ ] **Step 3: Verify the suite still passes**
