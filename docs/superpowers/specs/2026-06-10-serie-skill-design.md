@@ -1,4 +1,4 @@
-# Spec — skill `serie` (V2 do inemaref): criador de série ponta a ponta
+# Spec — skill `serie` (V2 do arckheref): criador de série ponta a ponta
 
 **Data:** 2026-06-10
 **Estado:** aprovado (brainstorming) — pronto para o plano de implementação.
@@ -164,7 +164,7 @@ Nome descritivo via `naming.py`: `slug(assunto)` + `epNN` + `slug(titulo do epis
 ## 8. Erros, idempotência, observabilidade
 
 - **Idempotente:** cada arquivo de saída é pulado se já existe; re-rodar continua de onde parou.
-- **Degrada com clareza:** se `inemaimg`/`inemavox` estiver fora, falha com mensagem acionável; a
+- **Degrada com clareza:** se `arckheimg`/`arckhevox` estiver fora, falha com mensagem acionável; a
   **página-piloto** no portão pega erro de estilo **antes** do lote pesado.
 - **Progresso:** `notificar: true` envia marcos ao openpcbot (`tools/notify.py`): bíblia pronta,
   cada episódio concluído, lote finalizado.

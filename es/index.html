@@ -5,7 +5,7 @@
 <link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>inemaref — una foto se convierte en historia de cómic</title>
+<title>arckheref — una foto se convierte en historia de cómic</title>
 <meta content="Fábrica de contenido a partir de una referencia de una persona real: foto/historia → ficha del personaje → página de cómic → motion comic narrado. Todo local y determinista." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -92,7 +92,7 @@
 <link href="https://linnoff88-dev.github.io/arckhe-ref/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ref/en/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ref/es/" hreflang="es" rel="alternate"/></head>
 <body><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="./" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div>
 <nav><div class="wrap">
-<a class="brand" href="#top"><span class="emoji">🎭</span> inemaref</a>
+<a class="brand" href="#top"><span class="emoji">🎭</span> arckheref</a>
 <span class="sep">|</span>
 <a class="arckhe" href="https://arckhe" rel="noopener" target="_blank">ARCKHÉ AI</a>
 <div class="links">
@@ -118,19 +118,19 @@
 <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-ref" rel="noopener" target="_blank">Ver en GitHub</a>
 </div>
 </div>
-<figure><img alt="Ficha de referencia (model sheet) de un personaje generada por inemaref" src="../assets/site/hero.jpg"/></figure>
+<figure><img alt="Ficha de referencia (model sheet) de un personaje generada por arckheref" src="../assets/site/hero.jpg"/></figure>
 </div>
 </header>
 <section id="oque"><div class="wrap">
 <span class="chip">Qué es</span>
 <h2>La referencia es el activo central</h2>
 <p class="sub">Crear cómics con personas reales siempre tropieza con el mismo problema: mantener al personaje igual entre cuadros,
-    páginas y episodios. inemaref aborda la <strong>referencia</strong> (el model sheet de la persona) como el paso 0
+    páginas y episodios. arckheref aborda la <strong>referencia</strong> (el model sheet de la persona) como el paso 0
     que lo define todo — y la reutiliza en cada artefacto siguiente.</p>
 <div class="grid g3">
 <div class="card"><h3>🔒 Referencia bloqueada</h3><p>Una ficha (retrato + bio + rasgos + cuadrícula) se convierte en la fuente de verdad del personaje y se mantiene en la página, el video y los episodios.</p></div>
 <div class="card"><h3>🧱 Sin texto + capa</h3><p>El motor de imagen genera solo el arte sin texto; la narración, los globos y los SFX son una capa HTML/CSS renderizada, editable y nítida.</p></div>
-<div class="card"><h3>🖥️ Local y determinista</h3><p>Imagen con flux2-klein (inemaimg), voz con inemavox, montaje con ffmpeg/Chromium. Sin nube, sin suscripción.</p></div>
+<div class="card"><h3>🖥️ Local y determinista</h3><p>Imagen con flux2-klein (arckheimg), voz con arckhevox, montaje con ffmpeg/Chromium. Sin nube, sin suscripción.</p></div>
 </div>
 </div></section>
 <section id="fluxo"><div class="wrap">
@@ -157,9 +157,9 @@
 <h2>Qué debe estar listo</h2>
 <p class="sub">Servicios locales del ecosistema ARCKHÉ AI. Las skills se comunican con ellos por HTTP; nada va a la nube.</p>
 <div class="grid g3">
-<div class="card"><h3>🖼️ inemaimg (flux2-klein)</h3><p>Motor de imagen, en <code>localhost:8000</code>. Genera los cuadros sin texto.</p><pre><span class="c"># verificar</span>
+<div class="card"><h3>🖼️ arckheimg (flux2-klein)</h3><p>Motor de imagen, en <code>localhost:8000</code>. Genera los cuadros sin texto.</p><pre><span class="c"># verificar</span>
 <span class="k">curl</span> localhost:8000/health</pre></div>
-<div class="card"><h3>🔊 inemavox</h3><p>TTS local (voz clonada bella/rachel), en <code>127.0.0.1:7860</code>. Solo en el motion comic.</p><pre><span class="c"># verificar</span>
+<div class="card"><h3>🔊 arckhevox</h3><p>TTS local (voz clonada bella/rachel), en <code>127.0.0.1:7860</code>. Solo en el motion comic.</p><pre><span class="c"># verificar</span>
 <span class="k">curl</span> 127.0.0.1:7860/health</pre></div>
 <div class="card"><h3>🛠️ ffmpeg + Chromium</h3><p>Renderizado del HTML a PNG y creación del MP4. Python 3 y OpenCV (rostro).</p><pre><span class="c"># ejecutar las pruebas</span>
 <span class="k">for</span> t <span class="k">in</span> skill/*/tests/test_*.py;
@@ -201,7 +201,7 @@ PY</pre>
 <div class="step"><div class="b">3</div><div>
 <h3>Conviértelo en video: cámara sobre la página (motioncomic, Forma B)</h3>
 <p>Guion con páginas de <strong>6 cuadros</strong>. La cámara se abre en la página, se sumerge en cada cuadro durante
-      la narración, se aleja y encaja en el siguiente. Necesita que inemavox esté funcionando.</p>
+      la narración, se aleja y encaja en el siguiente. Necesita que arckhevox esté funcionando.</p>
 <pre><span class="k">python3</span> - &lt;&lt;'PY'
 <span class="k">import</span> sys, json
 sys.path.insert(0, <span class="s">"skill/motioncomic/scripts"</span>)
@@ -239,15 +239,15 @@ build_video(rot, voice=<span class="s">"bella"</span>)             <span class="
 </div></section>
 <footer>
 <div class="wrap">
-<div class="pill">Python 3</div><div class="pill">flux2-klein · inemaimg</div><div class="pill">inemavox · TTS</div><div class="pill">ffmpeg + Chromium</div>
-<p style="margin-top:18px">inemaref · fábrica de contenido a partir de una referencia ·
+<div class="pill">Python 3</div><div class="pill">flux2-klein · arckheimg</div><div class="pill">arckhevox · TTS</div><div class="pill">ffmpeg + Chromium</div>
+<p style="margin-top:18px">arckheref · fábrica de contenido a partir de una referencia ·
       <a href="https://github.com/linnoff88-dev/arckhe-ref">github.com/linnoff88-dev/arckhe-ref</a> ·
       <a href="https://arckhe">ARCKHÉ AI</a></p>
 </div>
 </footer>
 <script>
   (function(){
-    var KEY='inemaref-theme';
+    var KEY='arckheref-theme';
     var b=document.body, t=document.getElementById('themeToggle');
     if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
     t.addEventListener('click',function(){

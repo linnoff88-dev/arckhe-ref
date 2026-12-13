@@ -29,7 +29,7 @@ Adicionar um 3º formato de vídeo à fábrica — **Forma C = a versão "filme"
 
 ## Arquitetura
 
-Forma C é um **fluxo por episódio**, com pouco código novo no inemaref (o grosso é o `diretor-animacao`):
+Forma C é um **fluxo por episódio**, com pouco código novo no arckheref (o grosso é o `diretor-animacao`):
 
 1. **Garantir assets da Forma A** do episódio (painéis textless + narrações). Se não existirem, gerar primeiro (a etapa de assets da Forma A — `_gen_image`/`say` — já produz `assets/pNNqN.png` + `pNNqN.wav`). Para o Teo, já existem em disco.
 2. **Coletor (novo, `skill/motioncomic/scripts/forma_c.py`):** dado o roteiro do episódio + a pasta de assets, monta o material que o `diretor-animacao` consome:
@@ -56,7 +56,7 @@ Forma C é um **fluxo por episódio**, com pouco código novo no inemaref (o gro
 
 - `pixflow` operacional: node v24 ✓, remotion instalado ✓, CLI ✓, GPU NVIDIA GB10 ✓ (modelo de profundidade baixa no 1º uso). **VALIDAR com um render real** (um shot ou o ep1) **ANTES** de fazer o resto — é o maior risco.
 - `diretor-animacao` em `~/projetos/diretor-animacao`; `pixflow` em `~/projetos/pixflow`.
-- `inemaimg`/`inemavox` só se precisar (re)gerar assets da Forma A; para reusar os do Teo, não.
+- `arckheimg`/`arckhevox` só se precisar (re)gerar assets da Forma A; para reusar os do Teo, não.
 
 ## Testes
 

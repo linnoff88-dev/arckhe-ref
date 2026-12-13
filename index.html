@@ -5,7 +5,7 @@
 <link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>inemaref — uma foto vira história em quadrinhos — ARCKHÉ AI</title>
+<title>arckheref — uma foto vira história em quadrinhos — ARCKHÉ AI</title>
 <meta content="Fábrica de conteúdo a partir de uma referência de pessoa real: foto/história → ficha de personagem → página de HQ → motion comic narrado. Tudo local e determinístico." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -92,7 +92,7 @@
 <link href="https://linnoff88-dev.github.io/arckhe-ref/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ref/en/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ref/es/" hreflang="es" rel="alternate"/></head>
 <body><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <nav><div class="wrap">
-<a class="brand" href="#top"><span class="emoji">🎭</span> inemaref</a>
+<a class="brand" href="#top"><span class="emoji">🎭</span> arckheref</a>
 <span class="sep">|</span>
 <a class="arckhe" href="https://arckhe" rel="noopener" target="_blank">ARCKHÉ AI</a>
 <div class="links">
@@ -118,19 +118,19 @@
 <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-ref" rel="noopener" target="_blank">Ver no GitHub</a>
 </div>
 </div>
-<figure><img alt="Ficha de referência (model sheet) de um personagem gerada pelo inemaref" src="assets/site/hero.jpg"/></figure>
+<figure><img alt="Ficha de referência (model sheet) de um personagem gerada pelo arckheref" src="assets/site/hero.jpg"/></figure>
 </div>
 </header>
 <section id="oque"><div class="wrap">
 <span class="chip">O que é</span>
 <h2>A referência é o ativo central</h2>
 <p class="sub">Fazer HQ com pessoas reais esbarra sempre no mesmo nó: manter o personagem igual entre quadros,
-    páginas e episódios. O inemaref trata a <strong>referência</strong> (o model sheet da pessoa) como o passo 0
+    páginas e episódios. O arckheref trata a <strong>referência</strong> (o model sheet da pessoa) como o passo 0
     que trava tudo — e a reusa em cada artefato seguinte.</p>
 <div class="grid g3">
 <div class="card"><h3>🔒 Referência travada</h3><p>Uma ficha (retrato + bio + traços + grid) vira a fonte de verdade do personagem, atravessando página, vídeo e episódios.</p></div>
 <div class="card"><h3>🧱 Textless + camada</h3><p>O motor de imagem gera só a arte sem texto; narração, balões e SFX são camada HTML/CSS renderizada — editável e nítida.</p></div>
-<div class="card"><h3>🖥️ Local e determinístico</h3><p>Imagem no flux2-klein (inemaimg), voz no inemavox, montagem em ffmpeg/Chromium. Sem nuvem, sem assinatura.</p></div>
+<div class="card"><h3>🖥️ Local e determinístico</h3><p>Imagem no flux2-klein (arckheimg), voz no arckhevox, montagem em ffmpeg/Chromium. Sem nuvem, sem assinatura.</p></div>
 </div>
 </div></section>
 <section id="fluxo"><div class="wrap">
@@ -157,9 +157,9 @@
 <h2>O que precisa estar de pé</h2>
 <p class="sub">Serviços locais do ecossistema ARCKHÉ AI. As skills falam com eles por HTTP; nada vai pra nuvem.</p>
 <div class="grid g3">
-<div class="card"><h3>🖼️ inemaimg (flux2-klein)</h3><p>Motor de imagem, em <code>localhost:8000</code>. Gera os quadros textless.</p><pre><span class="c"># checar</span>
+<div class="card"><h3>🖼️ arckheimg (flux2-klein)</h3><p>Motor de imagem, em <code>localhost:8000</code>. Gera os quadros textless.</p><pre><span class="c"># checar</span>
 <span class="k">curl</span> localhost:8000/health</pre></div>
-<div class="card"><h3>🔊 inemavox</h3><p>TTS local (voz clonada bella/rachel), em <code>127.0.0.1:7860</code>. Só no motion comic.</p><pre><span class="c"># checar</span>
+<div class="card"><h3>🔊 arckhevox</h3><p>TTS local (voz clonada bella/rachel), em <code>127.0.0.1:7860</code>. Só no motion comic.</p><pre><span class="c"># checar</span>
 <span class="k">curl</span> 127.0.0.1:7860/health</pre></div>
 <div class="card"><h3>🛠️ ffmpeg + Chromium</h3><p>Render do HTML pra PNG e montagem do MP4. Python 3 e OpenCV (rosto).</p><pre><span class="c"># rodar os testes</span>
 <span class="k">for</span> t <span class="k">in</span> skill/*/tests/test_*.py;
@@ -201,7 +201,7 @@ PY</pre>
 <div class="step"><div class="b">3</div><div>
 <h3>Vire vídeo — câmera sobre a página (motioncomic, Forma B)</h3>
 <p>Roteiro com páginas de <strong>6 quadros</strong>. A câmera abre na prancha, mergulha em cada quadro durante
-      a narração, afasta e encaixa no próximo. Precisa do inemavox de pé.</p>
+      a narração, afasta e encaixa no próximo. Precisa do arckhevox de pé.</p>
 <pre><span class="k">python3</span> - &lt;&lt;'PY'
 <span class="k">import</span> sys, json
 sys.path.insert(0, <span class="s">"skill/motioncomic/scripts"</span>)
@@ -239,15 +239,15 @@ build_video(rot, voice=<span class="s">"bella"</span>)             <span class="
 </div></section>
 <footer>
 <div class="wrap">
-<div class="pill">Python 3</div><div class="pill">flux2-klein · inemaimg</div><div class="pill">inemavox · TTS</div><div class="pill">ffmpeg + Chromium</div>
-<p style="margin-top:18px">inemaref · fábrica de conteúdo a partir de referência ·
+<div class="pill">Python 3</div><div class="pill">flux2-klein · arckheimg</div><div class="pill">arckhevox · TTS</div><div class="pill">ffmpeg + Chromium</div>
+<p style="margin-top:18px">arckheref · fábrica de conteúdo a partir de referência ·
       <a href="https://github.com/linnoff88-dev/arckhe-ref">github.com/linnoff88-dev/arckhe-ref</a> ·
       <a href="https://arckhe">ARCKHÉ AI</a></p>
 </div>
 </footer>
 <script>
   (function(){
-    var KEY='inemaref-theme';
+    var KEY='arckheref-theme';
     var b=document.body, t=document.getElementById('themeToggle');
     if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
     t.addEventListener('click',function(){

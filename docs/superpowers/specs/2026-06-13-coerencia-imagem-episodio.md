@@ -1,7 +1,7 @@
 # Coerência de imagem + referência de episódio (design — RASCUNHO p/ revisão)
 
 Data: 2026-06-13
-Status: **implementado** em `v1.04.001` (Pilar A on; Pilar B/C opt-in via `INEMAREF_QC=1`). Decisões resolvidas no fim.
+Status: **implementado** em `v1.04.001` (Pilar A on; Pilar B/C opt-in via `ARCKHEREF_QC=1`). Decisões resolvidas no fim.
 Skills tocadas (previsto): `folder` (referência), `serie` (bíblia/episódio), `quadrinho`/`motioncomic` (geração dos painéis).
 
 ## Problema (do usuário)
@@ -47,11 +47,11 @@ Hoje a imagem é gerada por `flux2-klein` (T2I puro) a partir de um prompt = `ap
 - Começar pelo **Pilar A** (determinístico, testável sem rede) e pelo **QC textualmente especificado**; a chamada de visão é o passo dirigido (Claude).
 
 ## Decisões (resolvidas 2026-06-13)
-1. **Quem julga** → **Claude vê** (`qc_imagem.judge_visao`, modelo de visão barato via `INEMAREF_QC_MODEL`, default `claude-haiku-4-5`).
+1. **Quem julga** → **Claude vê** (`qc_imagem.judge_visao`, modelo de visão barato via `ARCKHEREF_QC_MODEL`, default `claude-haiku-4-5`).
 2. **Regeneração** → até `qc_tentativas` (default 3), varia `seed` a cada tentativa e **reforça o negativo de anatomia** quando a dimensão reprovada é anatomia; reprovou tudo → **flag** (`<img>.qc.json`) e segue.
 3. **Onde guardar** → **delta autoral no episódio** (`variacoes` + `cenario_padrao`); **efetivo derivado** persistido em `<ep>-referencias.json` (saída). Delta = clausula livre por entidade (não campos rígidos) — mais flexível.
 4. **Bíblia** → **sem novos campos** no canon; o delta e o cenário vivem no episódio. Inferência fica a cargo do prompt do painel + `cenario_padrao`.
-5. **Custo** → QC **desativado por padrão**; quando ligado (`INEMAREF_QC=1`), roda em **todas** as imagens do caminho HQ. (Amostragem/cobertura de vídeo: follow-up, se o custo pesar.)
+5. **Custo** → QC **desativado por padrão**; quando ligado (`ARCKHEREF_QC=1`), roda em **todas** as imagens do caminho HQ. (Amostragem/cobertura de vídeo: follow-up, se o custo pesar.)
 
 ## Implementado (v1.04.001) — o que ficou
 - `folder/scripts/referencia.py::referencia_efetiva` (merge canon+delta, puro).

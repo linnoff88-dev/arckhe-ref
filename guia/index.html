@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>inemaref — fábrica de conteúdo a partir de referência — ARCKHÉ AI</title>
+<title>arckheref — fábrica de conteúdo a partir de referência — ARCKHÉ AI</title>
 <link rel="icon" href="https://linnoff88-dev.github.io/arckhe-ref/capa/favicon.ico" type="image/x-icon">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -33,11 +33,11 @@ img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
 </style>
 </head>
 <body>
-<div class="hero"><h1>inemaref — fábrica de conteúdo a partir de referência</h1><p>&gt; Escopo (lê isto primeiro): `inemaref` é uma fábrica de conteúdo a partir de uma referência de pessoa real.</p></div>
+<div class="hero"><h1>arckheref — fábrica de conteúdo a partir de referência</h1><p>&gt; Escopo (lê isto primeiro): `arckheref` é uma fábrica de conteúdo a partir de uma referência de pessoa real.</p></div>
 <div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-ref/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-ref/guia/">Guia</a></div>
 <div class="wrap">
-<h1>inemaref — fábrica de conteúdo a partir de referência</h1>
-<p>> <strong>Escopo (lê isto primeiro):</strong> <code>inemaref</code> é uma <strong>fábrica de conteúdo a partir de uma referência de pessoa real</strong>.</p>
+<h1>arckheref — fábrica de conteúdo a partir de referência</h1>
+<p>> <strong>Escopo (lê isto primeiro):</strong> <code>arckheref</code> é uma <strong>fábrica de conteúdo a partir de uma referência de pessoa real</strong>.</p>
 <p>> Entro com <strong>uma foto + uma história</strong> → saem artefatos com a <strong>mesma pessoa consistente</strong>:</p>
 <p>> <strong>ficha de personagem (folder) → página de quadrinho → série/episódios → filme.</strong></p>
 <p>> O <strong>ativo central é a referência</strong> (a pessoa real travada) — ela atravessa todos os artefatos. Por isso</p>
@@ -87,7 +87,7 @@ img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
 </ul>
 <h2>Como usar</h2>
 <p>Cada skill é um pipeline Python rodado da raiz do repo; a saída cai em <code>output/<id>/</code> (gitignorado).</p>
-<p>Pré-requisitos: <code>inemaimg</code> (flux2-klein) em <code>localhost:8000</code>; para vídeo, <code>inemavox</code> em <code>127.0.0.1:7860</code>; e <code>ffmpeg</code>/Chromium.</p>
+<p>Pré-requisitos: <code>arckheimg</code> (flux2-klein) em <code>localhost:8000</code>; para vídeo, <code>arckhevox</code> em <code>127.0.0.1:7860</code>; e <code>ffmpeg</code>/Chromium.</p>
 <pre>
 # 1) referência (folder)
 import sys, json; sys.path.insert(0, &quot;skill/folder/scripts&quot;)
@@ -109,38 +109,38 @@ build_video_travel(json.load(open(&quot;roteiro.json&quot;)), voice=&quot;bella&
 <p>Guia completo, com exemplos e pré-requisitos: abra <a href="index.html"><code>index.html</code></a> (também publicável no GitHub Pages).</p>
 <p>Cada <code>skill/<nome>/SKILL.md</code> traz a entrada esperada (schema do JSON) e os detalhes.</p>
 <h2>Instalar como skills (Claude Code)</h2>
-<p>As skills são <strong>instaladas individualmente</strong> em <code>~/.claude/skills/</code> por <strong>symlink</strong> apontando pro <code>skill/<nome></code> do repo, com <strong>nome prefixado <code>inemaref-<nome></code></strong> (evita conflito com skills de nome genérico; o diretório no repo continua <code>skill/<nome></code>).</p>
+<p>As skills são <strong>instaladas individualmente</strong> em <code>~/.claude/skills/</code> por <strong>symlink</strong> apontando pro <code>skill/<nome></code> do repo, com <strong>nome prefixado <code>arckheref-<nome></code></strong> (evita conflito com skills de nome genérico; o diretório no repo continua <code>skill/<nome></code>).</p>
 <h3>1. Pré-requisitos</h3>
 <ul>
 <li><strong>Python 3.10+</strong> com <code>pyyaml</code>, <code>opencv-python</code>, <code>numpy</code> (<code>pip install pyyaml opencv-python numpy</code>).</li>
 <li><strong>ffmpeg</strong> e <strong>Chromium</strong> (o render HTML→PNG acha o Chromium do Playwright/sistema; ou defina <code>CHROMIUM_BIN</code>).</li>
-<li><strong>Serviços locais</strong> (conforme o que for usar): <code>inemaimg</code> (flux2-klein) em <code>http://localhost:8000</code> para imagem; <code>inemavox</code> em <code>http://127.0.0.1:7860</code> para voz (TTS) nos tipos de vídeo.</li>
-<li>O <strong>repo clonado</strong> em algum lugar — ex.: <code>~/projetos/inemaref</code>.</li>
+<li><strong>Serviços locais</strong> (conforme o que for usar): <code>arckheimg</code> (flux2-klein) em <code>http://localhost:8000</code> para imagem; <code>arckhevox</code> em <code>http://127.0.0.1:7860</code> para voz (TTS) nos tipos de vídeo.</li>
+<li>O <strong>repo clonado</strong> em algum lugar — ex.: <code>~/projetos/arckheref</code>.</li>
 </ul>
 <h3>2. Instalar (symlinks)</h3>
 <pre>
-REPO=~/projetos/inemaref            # caminho do repo clonado
+REPO=~/projetos/arckheref            # caminho do repo clonado
 for x in referencias folder quadrinho motioncomic serie; do
-  ln -sfn &quot;$REPO/skill/$x&quot; ~/.claude/skills/inemaref-$x
+  ln -sfn &quot;$REPO/skill/$x&quot; ~/.claude/skills/arckheref-$x
 done
 # (opcional) atalho de descoberta — util se rodar fora da arvore do repo:
-export INEMAREF_HOME=&quot;$REPO&quot;        # ponha no seu ~/.bashrc para persistir
+export ARCKHEREF_HOME=&quot;$REPO&quot;        # ponha no seu ~/.bashrc para persistir
 </pre>
-<p>Instale <strong>só as que quiser</strong> — mas respeite as <strong>dependências</strong> (cada skill acha as irmãs em <code>~/.claude/skills/inemaref-<x></code> por descoberta):</p>
+<p>Instale <strong>só as que quiser</strong> — mas respeite as <strong>dependências</strong> (cada skill acha as irmãs em <code>~/.claude/skills/arckheref-<x></code> por descoberta):</p>
 <table>
 <tr><th>skill</th><th>depende de</th></tr>
-<tr><th>`inemaref-folder`</th><th>`inemaref-referencias`</th></tr>
-<tr><th>`inemaref-quadrinho`</th><th>`inemaref-folder`, `inemaref-referencias`</th></tr>
-<tr><th>`inemaref-motioncomic`</th><th>`inemaref-folder`, `inemaref-quadrinho`, `inemaref-referencias`</th></tr>
-<tr><th>`inemaref-serie`</th><th>`inemaref-folder`, `inemaref-quadrinho`, `inemaref-motioncomic`, `inemaref-referencias`</th></tr>
+<tr><th>`arckheref-folder`</th><th>`arckheref-referencias`</th></tr>
+<tr><th>`arckheref-quadrinho`</th><th>`arckheref-folder`, `arckheref-referencias`</th></tr>
+<tr><th>`arckheref-motioncomic`</th><th>`arckheref-folder`, `arckheref-quadrinho`, `arckheref-referencias`</th></tr>
+<tr><th>`arckheref-serie`</th><th>`arckheref-folder`, `arckheref-quadrinho`, `arckheref-motioncomic`, `arckheref-referencias`</th></tr>
 </table>
 <h3>3. Verificar</h3>
 <pre>
-ls -la ~/.claude/skills/inemaref-*          # devem ser symlinks pro repo
-python3 -c &quot;import sys; sys.path.insert(0,&#x27;$HOME/.claude/skills/inemaref-serie/scripts&#x27;); import build_serie; print(&#x27;OK&#x27;)&quot;
+ls -la ~/.claude/skills/arckheref-*          # devem ser symlinks pro repo
+python3 -c &quot;import sys; sys.path.insert(0,&#x27;$HOME/.claude/skills/arckheref-serie/scripts&#x27;); import build_serie; print(&#x27;OK&#x27;)&quot;
 </pre>
-<p>Cada skill responde a <strong><code>/inemaref-<nome> help</code></strong> (folder, quadrinho, motioncomic, serie) com o resumo de uso e opções.</p>
-<p>> <strong>Erro de referência</strong> ao usar uma skill sozinha = uma dependência não encontrada (ex.: <code>folder</code>/<code>referencias</code>). Solução: instale a skill irmã (tabela acima) <strong>ou</strong> <code>export INEMAREF_HOME=<caminho-do-repo></code>.</p>
+<p>Cada skill responde a <strong><code>/arckheref-<nome> help</code></strong> (folder, quadrinho, motioncomic, serie) com o resumo de uso e opções.</p>
+<p>> <strong>Erro de referência</strong> ao usar uma skill sozinha = uma dependência não encontrada (ex.: <code>folder</code>/<code>referencias</code>). Solução: instale a skill irmã (tabela acima) <strong>ou</strong> <code>export ARCKHEREF_HOME=<caminho-do-repo></code>.</p>
 <h2>Documentos</h2>
 <ul>
 <li><a href="https://linnoff88-dev.github.io/arckhe-ref/guia/"><code>https://linnoff88-dev.github.io/arckhe-ref/guia/</code></a> — o que é, e a visão V1 / V2 / V3.</li>
@@ -148,7 +148,7 @@ python3 -c &quot;import sys; sys.path.insert(0,&#x27;$HOME/.claude/skills/inemar
 <li><a href="https://linnoff88-dev.github.io/arckhe-ref/guia/"><code>https://linnoff88-dev.github.io/arckhe-ref/guia/</code></a> — a câmera que abre na prancha e viaja pelos quadros + narração.</li>
 <li><a href="https://linnoff88-dev.github.io/arckhe-ref/guia/"><code>https://linnoff88-dev.github.io/arckhe-ref/guia/</code></a> — por que gerar quadro-a-quadro (caminho B), não a página num shot.</li>
 <li><a href="https://linnoff88-dev.github.io/arckhe-ref/guia/"><code>https://linnoff88-dev.github.io/arckhe-ref/guia/</code></a> — o nó técnico; Nano Banana × flux2-klein; o experimento a rodar.</li>
-<li><a href="https://linnoff88-dev.github.io/arckhe-ref/guia/"><code>https://linnoff88-dev.github.io/arckhe-ref/guia/</code></a> — pixflow / videoprodutor / mdd / inemavox / inemaimg já fazem ~80%.</li>
+<li><a href="https://linnoff88-dev.github.io/arckhe-ref/guia/"><code>https://linnoff88-dev.github.io/arckhe-ref/guia/</code></a> — pixflow / videoprodutor / mdd / arckhevox / arckheimg já fazem ~80%.</li>
 </ul>
 <h2>Exemplos</h2>
 <p><code>assets/exemplos/</code> — as 7 imagens de referência feitas no ChatGPT que originaram este projeto</p>
@@ -173,7 +173,7 @@ python3 -c &quot;import sys; sys.path.insert(0,&#x27;$HOME/.claude/skills/inemar
 <li><code>[recurso]</code> <code>build_video_travel</code>/<code>build_video</code>/<code>_gen_image</code> passam a aceitar <code>generate_fn</code>; o <code>serie</code> injeta o QC (opt-in) também nos vídeos (Formas A/B), não só na HQ — fecha o follow-up de <code>v1.04.001</code>. Default off = inalterado.</li>
 <li><strong><code>v1.04.001</code></strong> — 2026-06-13 — coerência de imagem (personagem/bíblia + anatomia) e referência por episódio.</li>
 <li><code>[recurso]</code> <strong>Referência efetiva por episódio</strong> — quando um episódio muda algo de um personagem/objeto canônico (outra roupa, <strong>uniforme</strong>, estado) ou define um cenário próprio (<code>cenario_padrao</code>: está no <strong>riacho</strong>, não na praia), o <code>serie</code> deriva <code>aparência efetiva = canon da bíblia + delta do episódio</code> (<code>variacoes</code>) e aplica em <strong>todos</strong> os painéis — mantendo o canon. Persistido em <code><ep>-referencias.json</code>. Módulos: <code>folder/referencia.referencia_efetiva</code>, <code>serie/referencia_ep</code>.</li>
-<li><code>[recurso]</code> <strong>QC da imagem por visão (DESATIVADO por padrão — custo)</strong> — <code>folder/qc_imagem.gerar_revisado</code>: após gerar, <strong>Claude vê</strong> e checa <strong>personagem/cenário/anatomia</strong>; reprovou → regenera (nova seed, até N); reprovou tudo → <code>flag</code> + <code><img>.qc.json</code> e segue. Ativar: <code>INEMAREF_QC=1</code> (+ <code>ANTHROPIC_API_KEY</code>). Default off = comportamento inalterado.</li>
+<li><code>[recurso]</code> <strong>QC da imagem por visão (DESATIVADO por padrão — custo)</strong> — <code>folder/qc_imagem.gerar_revisado</code>: após gerar, <strong>Claude vê</strong> e checa <strong>personagem/cenário/anatomia</strong>; reprovou → regenera (nova seed, até N); reprovou tudo → <code>flag</code> + <code><img>.qc.json</code> e segue. Ativar: <code>ARCKHEREF_QC=1</code> (+ <code>ANTHROPIC_API_KEY</code>). Default off = comportamento inalterado.</li>
 <li><strong><code>v1.02.001</code></strong> — 2026-06-13 — revisão da <code>motioncomic</code> (Formas B/C + narração).</li>
 <li><code>[recurso]</code> <strong>Narração revisada antes do TTS</strong> — léxico de pronúncia editável (<code>skill/motioncomic/scripts/pronuncias.json</code>: termo em inglês/outra língua → fonética PT) + normalização (espaços/pontuação) dentro de <code>tts.say</code>; lint opcional <code>tts.revisar_ortografia</code> (sinaliza acentuação/pontuação, não corrige).</li>
 <li><code>[recurso]</code> <strong>Forma C dirigida com ação</strong> — <code>forma-c.json</code> passa a carregar <code>meta.direcao</code> (<code>energia</code> por gênero/tom + nota que instrui multi-shot 2–4 por painel, <code>crash_zoom</code>/<code>whip_pan</code>, closes diretos via <code>framing.at</code>, <code>parallax 0</code>).</li>

@@ -29,7 +29,7 @@ Resultado: a HQ vira **vídeo dinâmico** — um *motion comic* narrado.
 ## Onde isso já existe
 
 - Câmera (pan/zoom/parallax) + profundidade → **pixflow**.
-- Narração + timestamps por trecho → **inemavox** + **videoprodutor**.
+- Narração + timestamps por trecho → **arckhevox** + **videoprodutor**.
 - Render final em vídeo (16:9 / 9:16) → **videoprodutor** / Remotion.
 
 Ver `docs/05`. O motion comic é, na prática, o `videoprodutor` com um **preset "quadrinho"**: o fundo é a

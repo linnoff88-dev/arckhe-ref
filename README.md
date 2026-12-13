@@ -1,8 +1,8 @@
-# inemaref — fábrica de conteúdo a partir de referência
+# arckheref — fábrica de conteúdo a partir de referência
 [![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ref/)
 
 
-> **Escopo (lê isto primeiro):** `inemaref` é uma **fábrica de conteúdo a partir de uma referência de pessoa real**.
+> **Escopo (lê isto primeiro):** `arckheref` é uma **fábrica de conteúdo a partir de uma referência de pessoa real**.
 > Entro com **uma foto + uma história** → saem artefatos com a **mesma pessoa consistente**:
 > **ficha de personagem (folder) → página de quadrinho → série/episódios → filme.**
 > O **ativo central é a referência** (a pessoa real travada) — ela atravessa todos os artefatos. Por isso
@@ -62,7 +62,7 @@ O `motioncomic` entrega vídeo em **formas**, nomeadas no arquivo como `<serie>-
 ## Como usar
 
 Cada skill é um pipeline Python rodado da raiz do repo; a saída cai em `output/<id>/` (gitignorado).
-Pré-requisitos: `inemaimg` (flux2-klein) em `localhost:8000`; para vídeo, `inemavox` em `127.0.0.1:7860`; e `ffmpeg`/Chromium.
+Pré-requisitos: `arckheimg` (flux2-klein) em `localhost:8000`; para vídeo, `arckhevox` em `127.0.0.1:7860`; e `ffmpeg`/Chromium.
 
 ```python
 # 1) referência (folder)
@@ -88,41 +88,41 @@ Cada `skill/<nome>/SKILL.md` traz a entrada esperada (schema do JSON) e os detal
 
 ## Instalar como skills (Claude Code)
 
-As skills são **instaladas individualmente** em `~/.claude/skills/` por **symlink** apontando pro `skill/<nome>` do repo, com **nome prefixado `inemaref-<nome>`** (evita conflito com skills de nome genérico; o diretório no repo continua `skill/<nome>`).
+As skills são **instaladas individualmente** em `~/.claude/skills/` por **symlink** apontando pro `skill/<nome>` do repo, com **nome prefixado `arckheref-<nome>`** (evita conflito com skills de nome genérico; o diretório no repo continua `skill/<nome>`).
 
 ### 1. Pré-requisitos
 - **Python 3.10+** com `pyyaml`, `opencv-python`, `numpy` (`pip install pyyaml opencv-python numpy`).
 - **ffmpeg** e **Chromium** (o render HTML→PNG acha o Chromium do Playwright/sistema; ou defina `CHROMIUM_BIN`).
-- **Serviços locais** (conforme o que for usar): `inemaimg` (flux2-klein) em `http://localhost:8000` para imagem; `inemavox` em `http://127.0.0.1:7860` para voz (TTS) nos tipos de vídeo.
-- O **repo clonado** em algum lugar — ex.: `~/projetos/inemaref`.
+- **Serviços locais** (conforme o que for usar): `arckheimg` (flux2-klein) em `http://localhost:8000` para imagem; `arckhevox` em `http://127.0.0.1:7860` para voz (TTS) nos tipos de vídeo.
+- O **repo clonado** em algum lugar — ex.: `~/projetos/arckheref`.
 
 ### 2. Instalar (symlinks)
 ```bash
-REPO=~/projetos/inemaref            # caminho do repo clonado
+REPO=~/projetos/arckheref            # caminho do repo clonado
 for x in referencias folder quadrinho motioncomic serie; do
-  ln -sfn "$REPO/skill/$x" ~/.claude/skills/inemaref-$x
+  ln -sfn "$REPO/skill/$x" ~/.claude/skills/arckheref-$x
 done
 # (opcional) atalho de descoberta — util se rodar fora da arvore do repo:
-export INEMAREF_HOME="$REPO"        # ponha no seu ~/.bashrc para persistir
+export ARCKHEREF_HOME="$REPO"        # ponha no seu ~/.bashrc para persistir
 ```
-Instale **só as que quiser** — mas respeite as **dependências** (cada skill acha as irmãs em `~/.claude/skills/inemaref-<x>` por descoberta):
+Instale **só as que quiser** — mas respeite as **dependências** (cada skill acha as irmãs em `~/.claude/skills/arckheref-<x>` por descoberta):
 
 | skill | depende de |
 |---|---|
-| `inemaref-folder` | `inemaref-referencias` |
-| `inemaref-quadrinho` | `inemaref-folder`, `inemaref-referencias` |
-| `inemaref-motioncomic` | `inemaref-folder`, `inemaref-quadrinho`, `inemaref-referencias` |
-| `inemaref-serie` | `inemaref-folder`, `inemaref-quadrinho`, `inemaref-motioncomic`, `inemaref-referencias` |
+| `arckheref-folder` | `arckheref-referencias` |
+| `arckheref-quadrinho` | `arckheref-folder`, `arckheref-referencias` |
+| `arckheref-motioncomic` | `arckheref-folder`, `arckheref-quadrinho`, `arckheref-referencias` |
+| `arckheref-serie` | `arckheref-folder`, `arckheref-quadrinho`, `arckheref-motioncomic`, `arckheref-referencias` |
 
 ### 3. Verificar
 ```bash
-ls -la ~/.claude/skills/inemaref-*          # devem ser symlinks pro repo
-python3 -c "import sys; sys.path.insert(0,'$HOME/.claude/skills/inemaref-serie/scripts'); import build_serie; print('OK')"
+ls -la ~/.claude/skills/arckheref-*          # devem ser symlinks pro repo
+python3 -c "import sys; sys.path.insert(0,'$HOME/.claude/skills/arckheref-serie/scripts'); import build_serie; print('OK')"
 ```
 
-Cada skill responde a **`/inemaref-<nome> help`** (folder, quadrinho, motioncomic, serie) com o resumo de uso e opções.
+Cada skill responde a **`/arckheref-<nome> help`** (folder, quadrinho, motioncomic, serie) com o resumo de uso e opções.
 
-> **Erro de referência** ao usar uma skill sozinha = uma dependência não encontrada (ex.: `folder`/`referencias`). Solução: instale a skill irmã (tabela acima) **ou** `export INEMAREF_HOME=<caminho-do-repo>`.
+> **Erro de referência** ao usar uma skill sozinha = uma dependência não encontrada (ex.: `folder`/`referencias`). Solução: instale a skill irmã (tabela acima) **ou** `export ARCKHEREF_HOME=<caminho-do-repo>`.
 
 ## Documentos
 
@@ -131,7 +131,7 @@ Cada skill responde a **`/inemaref-<nome> help`** (folder, quadrinho, motioncomi
 - [`docs/02-motion-comic.md`](docs/02-motion-comic.md) — a câmera que abre na prancha e viaja pelos quadros + narração.
 - [`docs/03-decisao-painel-a-painel.md`](docs/03-decisao-painel-a-painel.md) — por que gerar quadro-a-quadro (caminho B), não a página num shot.
 - [`docs/04-consistencia-pessoa-real.md`](docs/04-consistencia-pessoa-real.md) — o nó técnico; Nano Banana × flux2-klein; o experimento a rodar.
-- [`docs/05-reuso-ecossistema.md`](docs/05-reuso-ecossistema.md) — pixflow / videoprodutor / mdd / inemavox / inemaimg já fazem ~80%.
+- [`docs/05-reuso-ecossistema.md`](docs/05-reuso-ecossistema.md) — pixflow / videoprodutor / mdd / arckhevox / arckheimg já fazem ~80%.
 
 ## Exemplos
 
@@ -159,7 +159,7 @@ Esquema **`v1.<recurso>.<bug>`** — `major` fixo em **1** (linha V1 do produto)
   - `[recurso]` `build_video_travel`/`build_video`/`_gen_image` passam a aceitar `generate_fn`; o `serie` injeta o QC (opt-in) também nos vídeos (Formas A/B), não só na HQ — fecha o follow-up de `v1.04.001`. Default off = inalterado.
 - **`v1.04.001`** — 2026-06-13 — coerência de imagem (personagem/bíblia + anatomia) e referência por episódio.
   - `[recurso]` **Referência efetiva por episódio** — quando um episódio muda algo de um personagem/objeto canônico (outra roupa, **uniforme**, estado) ou define um cenário próprio (`cenario_padrao`: está no **riacho**, não na praia), o `serie` deriva `aparência efetiva = canon da bíblia + delta do episódio` (`variacoes`) e aplica em **todos** os painéis — mantendo o canon. Persistido em `<ep>-referencias.json`. Módulos: `folder/referencia.referencia_efetiva`, `serie/referencia_ep`.
-  - `[recurso]` **QC da imagem por visão (DESATIVADO por padrão — custo)** — `folder/qc_imagem.gerar_revisado`: após gerar, **Claude vê** e checa **personagem/cenário/anatomia**; reprovou → regenera (nova seed, até N); reprovou tudo → `flag` + `<img>.qc.json` e segue. Ativar: `INEMAREF_QC=1` (+ `ANTHROPIC_API_KEY`). Default off = comportamento inalterado.
+  - `[recurso]` **QC da imagem por visão (DESATIVADO por padrão — custo)** — `folder/qc_imagem.gerar_revisado`: após gerar, **Claude vê** e checa **personagem/cenário/anatomia**; reprovou → regenera (nova seed, até N); reprovou tudo → `flag` + `<img>.qc.json` e segue. Ativar: `ARCKHEREF_QC=1` (+ `ANTHROPIC_API_KEY`). Default off = comportamento inalterado.
 - **`v1.02.001`** — 2026-06-13 — revisão da `motioncomic` (Formas B/C + narração).
   - `[recurso]` **Narração revisada antes do TTS** — léxico de pronúncia editável (`skill/motioncomic/scripts/pronuncias.json`: termo em inglês/outra língua → fonética PT) + normalização (espaços/pontuação) dentro de `tts.say`; lint opcional `tts.revisar_ortografia` (sinaliza acentuação/pontuação, não corrige).
   - `[recurso]` **Forma C dirigida com ação** — `forma-c.json` passa a carregar `meta.direcao` (`energia` por gênero/tom + nota que instrui multi-shot 2–4 por painel, `crash_zoom`/`whip_pan`, closes diretos via `framing.at`, `parallax 0`).

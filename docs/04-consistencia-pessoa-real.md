@@ -13,7 +13,7 @@ referência (folder) como passo 0.
 - Foi (provavelmente) o tipo de modelo por trás dos exemplos do ChatGPT.
 - ❌ não é local; depende de API.
 
-### flux2-klein local (`~/projetos/inemaimg`)
+### flux2-klein local (`~/projetos/arckheimg`)
 - **Padrão do usuário**, local, sem chave de API.
 - Consistência via **referência de rosto** (IP-adapter / face ref / LoRA da pessoa).
 - ❌ fraco em texto longo legível e em montar grid de prancha num shot — mas isso **não importa**, porque
@@ -39,7 +39,7 @@ Nano Banana quando precisa de fidelidade de rosto difícil), e o método de refe
 
 ## Resultado (folder) — 2026-06-09
 
-Primeiro e2e da skill `folder` com **flux2-klein local** (servidor `inemaimg`, 6 imagens + render
+Primeiro e2e da skill `folder` com **flux2-klein local** (servidor `arckheimg`, 6 imagens + render
 em ~28s):
 
 - **Modo texto** (personagem inventado), **4 cruzamentos** (editorial-revista × dossiê) × (foto ×
@@ -53,11 +53,11 @@ em ~28s):
   Para travar o rosto de verdade é preciso um **modelo de edição** (`qwen-edit-2511`, tarefas
   face-swap/multiple-angles, que de fato usam `images`).
 - **Estado do `qwen-edit-2511`**: numa primeira geração ele **travou o rosto muito bem** (resultado
-  bateu com a foto), mas em chamadas seguintes o servidor `inemaimg` retornou **HTTP 500 não-tratado**
-  (provável OOM/instabilidade na troca de modelo). → **pendência no lado do `inemaimg`** (não da
+  bateu com a foto), mas em chamadas seguintes o servidor `arckheimg` retornou **HTTP 500 não-tratado**
+  (provável OOM/instabilidade na troca de modelo). → **pendência no lado do `arckheimg`** (não da
   skill): estabilizar a edição com `images` antes do modo foto ser confiável.
 
 Decisão prática: **flux2-klein é o motor padrão** e entrega o folder em **modo texto** (ou modo foto
 sem travar rosto, via `aparencia`) — 4 cruzamentos validados, personagem consistente nos 6 shots,
 inclusive com **focos por fase da vida** (campo `prompt` por foco). O **modo foto travado** fica
-pendente da estabilização do `qwen-edit-2511` no `inemaimg`. Não bloqueia a V1.
+pendente da estabilização do `qwen-edit-2511` no `arckheimg`. Não bloqueia a V1.

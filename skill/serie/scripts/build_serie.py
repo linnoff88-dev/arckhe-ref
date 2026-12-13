@@ -124,8 +124,8 @@ def _render_texto(ep, settings, destdir, base):
 
 
 def _qc_ligado(settings):
-    """QC por visao e OPT-IN (custo): liga com INEMAREF_QC=1 ou settings.qc_imagem."""
-    return bool(os.environ.get("INEMAREF_QC") or settings.get("qc_imagem"))
+    """QC por visao e OPT-IN (custo): liga com ARCKHEREF_QC=1 ou settings.qc_imagem."""
+    return bool(os.environ.get("ARCKHEREF_QC") or settings.get("qc_imagem"))
 
 
 def _qc_generate_fn(ep, settings):

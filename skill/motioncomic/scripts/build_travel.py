@@ -9,14 +9,14 @@ uma pagina de papel:
     encaixando no proximo quadro;
   - na troca de PAGINA, da zoom-out total ate a pagina inteira e ABRE a proxima.
 
-A narracao e so voz (TTS inemavox). Balao / SFX / legenda ja estao IMPRESSOS na
+A narracao e so voz (TTS arckhevox). Balao / SFX / legenda ja estao IMPRESSOS na
 pagina (e a "pagina de papel"), entao sao reaproveitados do `pagina.png`.
 
 Diferente do `build_motion` (Forma A — slideshow: uma imagem por vez, com corte),
 aqui a camera nunca sai da pagina: ela viaja sobre uma unica prancha por pagina.
 
 Funcoes puras (detect_rects / frame_window / window_at / _filter) sao testaveis
-sem daemon; build_video_travel precisa de imgclient + inemavox.
+sem daemon; build_video_travel precisa de imgclient + arckhevox.
 """
 import math
 import os
