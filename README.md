@@ -1,5 +1,5 @@
 # arckheref — fábrica de conteúdo a partir de referência
-[![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ref/)
+[![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ref/guia/)
 
 
 > **Escopo (lê isto primeiro):** `arckheref` é uma **fábrica de conteúdo a partir de uma referência de pessoa real**.
@@ -30,7 +30,7 @@ existe — motion comics narrados e filmes.
 
 ## Estado
 
-**V1 + V2 construídas; primeira série completa produzida.** As skills `folder`, `quadrinho`, `motioncomic` (V1) e `serie` (V2 — criador de série) estão **construídas e testadas** (suíte verde). A V2 já gerou uma **série inteira de exemplo** — *A Escada Invisível de Lia* (a Pirâmide de Maslow), 20 episódios × 10 páginas em vídeo (bíblia + roteiros versionados em [`https://linnoff88-dev.github.io/arckhe-ref/`](https://linnoff88-dev.github.io/arckhe-ref/)). Filme (V3) permanece à frente. Página do projeto (landing + guia): [`index.html`](index.html).
+**V1 + V2 construídas; primeira série completa produzida.** As skills `folder`, `quadrinho`, `motioncomic` (V1) e `serie` (V2 — criador de série) estão **construídas e testadas** (suíte verde). A V2 já gerou uma **série inteira de exemplo** — *A Escada Invisível de Lia* (a Pirâmide de Maslow), 20 episódios × 10 páginas em vídeo (bíblia + roteiros versionados em [`https://linnoff88-dev.github.io/arckhe-ref/guia/`](https://linnoff88-dev.github.io/arckhe-ref/guia/)). Filme (V3) permanece à frente. Página do projeto (landing + guia): [`index.html`](index.html).
 
 **Versão atual: `v1.07.001`** — esquema e histórico no [Changelog](#changelog).
 
